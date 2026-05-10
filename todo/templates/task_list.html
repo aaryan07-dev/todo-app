@@ -1,0 +1,24 @@
+<h1>Todo App</h1>
+
+<a href="/logout/">Logout</a>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button>Add Task</button>
+</form>
+
+<ul>
+{% for task in tasks %}
+    <li>
+        {% if task.completed %}
+            <strike>{{ task.title }}</strike>
+        {% else %}
+            {{ task.title }}
+        {% endif %}
+
+        <a href="/edit/{{ task.id }}/">Edit</a>
+        <a href="/delete/{{ task.id }}/">Delete</a>
+    </li>
+{% endfor %}
+</ul>
